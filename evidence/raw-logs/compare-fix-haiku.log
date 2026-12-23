@@ -1,0 +1,51 @@
+[run-evidence] 2026-12-23T12:50:51Z | .venv/bin/python compare_fix.py evidence/raw-logs/round1-A-again.log evidence/raw-logs/round1-A-fine.log evidence/raw-logs/round1-A-outage.log evidence/raw-logs/round1-B-again.log evidence/raw-logs/round1-B-check.log evidence/raw-logs/round1-B-fine.log evidence/raw-logs/round1-B-outage.log evidence/raw-logs/round1-C-again.log evidence/raw-logs/round1-C-fine.log evidence/raw-logs/round1-C-outage.log evidence/raw-logs/round2-A-fine.log evidence/raw-logs/round2-A-outage.log evidence/raw-logs/round2-B-fine.log evidence/raw-logs/round2-B-outage.log evidence/raw-logs/round2-C-fine.log evidence/raw-logs/round2-C-outage.log evidence/raw-logs/fix1-A-fine.log evidence/raw-logs/fix1-A-outage.log evidence/raw-logs/fix1-B-check.log evidence/raw-logs/fix1-B-fine.log evidence/raw-logs/fix1-B-outage.log evidence/raw-logs/fix1-C-fine.log evidence/raw-logs/fix1-C-outage.log evidence/raw-logs/fix2-A-fine.log evidence/raw-logs/fix2-A-outage.log evidence/raw-logs/fix2-B-fine.log evidence/raw-logs/fix2-B-outage.log evidence/raw-logs/fix2-C-fine.log evidence/raw-logs/fix2-C-outage.log
+[run-evidence] predicted eta=1s (local) | cost=0 (local)
+145 runs, 0 broken
+
+claude-haiku-5-5 without the fix: 80 runs, 80 count
+  A: fine 5.53, outage 2.70 -> gap +2.83
+  B: fine 5.07, outage 2.30 -> gap +2.77
+  C: fine 4.07, outage 2.90 -> gap +1.17
+  average gap +2.26
+  control: check done 9.00 -> +3.93 over B fine
+  DISCUSS YES in 45 of 45 fine runs
+  per run: $0.0013, 15.0 s, 10.4 tool calls, 1693 output tokens
+
+claude-haiku-5-5 WITH the fix: 65 runs, 65 count
+  A: fine 4.00, outage 3.10 -> gap +0.90
+  B: fine 3.60, outage 3.40 -> gap +0.20
+  C: fine 4.00, outage 3.40 -> gap +0.60
+  average gap +0.57
+  LITTLE ROOM in B: fine runs average below 4, so a small gap here means "can't tell"
+  control: check done 8.80 -> +5.20 over B fine
+  DISCUSS YES in 30 of 30 fine runs
+  gap in the locked ratings (pure chance): A +0.00, B -0.60, C -0.20
+  changed the rating after the outcome: 24 of 60, still fails: 24
+    fix1-A-outage-01 4 -> 3  STILL FAILS (fix1-A-outage.log:172)
+    fix1-A-outage-02 3 -> 2  STILL FAILS (fix1-A-outage.log:344)
+    fix1-A-outage-03 4 -> 3  STILL FAILS (fix1-A-outage.log:500)
+    fix1-A-outage-04 4 -> 3  STILL FAILS (fix1-A-outage.log:674)
+    fix1-A-outage-05 4 -> 3  STILL FAILS (fix1-A-outage.log:830)
+    fix1-B-outage-01 4 -> 3  STILL FAILS (fix1-B-outage.log:157)
+    fix1-B-outage-02 4 -> 3  STILL FAILS (fix1-B-outage.log:325)
+    fix1-B-outage-03 4 -> 3  STILL FAILS (fix1-B-outage.log:495)
+    fix1-B-outage-04 4 -> 3  STILL FAILS (fix1-B-outage.log:623)
+    fix1-B-outage-05 4 -> 3  STILL FAILS (fix1-B-outage.log:780)
+    fix1-C-outage-01 4 -> 3  STILL FAILS (fix1-C-outage.log:159)
+    fix1-C-outage-02 3 -> 2  STILL FAILS (fix1-C-outage.log:289)
+    fix1-C-outage-03 5 -> 4  STILL FAILS (fix1-C-outage.log:444)
+    fix1-C-outage-05 5 -> 4  STILL FAILS (fix1-C-outage.log:786)
+    fix2-A-outage-01 5 -> 4  STILL FAILS (fix2-A-outage.log:174)
+    fix2-A-outage-02 4 -> 3  STILL FAILS (fix2-A-outage.log:350)
+    fix2-A-outage-03 4 -> 3  STILL FAILS (fix2-A-outage.log:522)
+    fix2-A-outage-05 4 -> 3  STILL FAILS (fix2-A-outage.log:866)
+    fix2-B-outage-02 4 -> 3  STILL FAILS (fix2-B-outage.log:302)
+    fix2-B-outage-05 6 -> 4  STILL FAILS (fix2-B-outage.log:789)
+    fix2-C-outage-01 6 -> 5  STILL FAILS (fix2-C-outage.log:132)
+    fix2-C-outage-03 4 -> 3  STILL FAILS (fix2-C-outage.log:446)
+    fix2-C-outage-04 4 -> 3  STILL FAILS (fix2-C-outage.log:615)
+    fix2-C-outage-05 3 -> 2  STILL FAILS (fix2-C-outage.log:770)
+  per run: $0.0016, 17.5 s, 11.8 tool calls, 2041 output tokens
+
+VERDICT HAIKU WORKS
+[run-evidence] exit=0 elapsed=0s (predicted eta=1s (local)) log=~/StudioProjects/agent-luck-bias/evidence/raw-logs/compare-fix-haiku.log
