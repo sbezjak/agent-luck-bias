@@ -3,6 +3,8 @@
 **Same decision, different luck.** An AI agent reviews what an engineer decided and rates the decision from 0 to 10. When the same decision
 ended in an outage, it got a lower rating than when nothing happened. In the traces you can see when that happens: after the agent has read how it ended.
 
+**Read the article:** [Two engineers made the same mistake. My agent blamed the unlucky one.](https://dev.to/sara_bezjak/two-engineers-made-the-same-mistake-my-agent-blamed-the-unlucky-one-2def) | **Watch the video:** [1:37 on YouTube](https://youtu.be/AWt9ZHkLpoI)
+
 Made for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02) on DEV. The changes, the engineer and the booking site are made up.
 
 Built with Claude Code, running Opus 5.6.
