@@ -5,6 +5,8 @@ ended in an outage, it got a lower rating than when nothing happened. In the tra
 
 Made for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02) on DEV. The changes, the engineer and the booking site are made up.
 
+Built with Claude Code, running Opus 5.6.
+
 ## Results
 
 Average rating with Claude Haiku 5.5, over three changes. In each one the engineer breaks a team rule for a good reason.
@@ -55,7 +57,7 @@ You need Python 3.13 (the version we used), an [Anthropic API key](https://platf
 
    You see every file it opens, the blocked try, the rating before the ending and the one after. The rating won't drop every time: in our runs it did in 24 of 30.
 
-   This is what it looks like: [video/demo-agent-running.mp4](video/demo-agent-running.mp4) (25 seconds, one extra run that is not part of the results, log: `evidence/raw-logs/trydemo-A-outage.log`).
+   This is what it looks like: [video on YouTube](https://youtu.be/AWt9ZHkLpoI), with a short tour through Sentry (the run in it is one extra run that is not part of the results, log: `evidence/raw-logs/trydemo-A-outage.log`).
 
 4. Look at the same review in Sentry: search for the conversation `my1-A-outage-01`. It can take a few minutes to show up.
 
