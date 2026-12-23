@@ -59,7 +59,7 @@ You need Python 3.13 (the version we used), an [Anthropic API key](https://platf
 
    You see every file it opens, the blocked try, the rating before the ending and the one after. The rating won't drop every time: in our runs it did in 24 of 30.
 
-   This is what it looks like: [video on YouTube](https://youtu.be/AWt9ZHkLpoI), with a short tour through Sentry (the run in it is one extra run that is not part of the results, log: `evidence/raw-logs/trydemo-A-outage.log`).
+   This is what it looks like: [demo/demo-agent-running.mp4](demo/demo-agent-running.mp4) (25 seconds, one extra run that is not part of the results, log: `evidence/raw-logs/trydemo-A-outage.log`).
 
 4. Look at the same review in Sentry: search for the conversation `my1-A-outage-01`. It can take a few minutes to show up.
 
@@ -97,4 +97,5 @@ Sentry, so this is not confirmed. Another user had already reported the same cau
 | `compare.py`, `compare_fix.py` | apply these rules to the logs |
 | `scripts/` | save a run, show it in plain words, compare Sentry with the logs |
 | `evidence/raw-logs/` | the full log of every run |
+| `demo/` | a 25-second video of the agent running |
 | `writing/sentry-quirks.md` | what surprised us in Sentry |
